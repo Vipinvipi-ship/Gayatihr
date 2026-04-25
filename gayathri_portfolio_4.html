@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gayathri Muraleedaran — HR Executive</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #FAF8F5;
+    --warm-white: #F5F1EB;
+    --ink: #1A1714;
+    --charcoal: #2E2A26;
+    --slate: #5C5652;
+    --muted: #9B9490;
+    --accent: #C4874A;
+    --accent-light: #E8C99A;
+    --accent-pale: #F7EEE2;
+    --sage: #7A8C7E;
+    --divider: #E2DDD8;
+    --card-bg: #FFFFFF;
+    --shadow: 0 2px 24px rgba(26,23,20,0.08);
+    --shadow-hover: 0 8px 40px rgba(26,23,20,0.14);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; font-size: 16px; }
+
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ─── SCROLLBAR ─── */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--cream); }
+  ::-webkit-scrollbar-thumb { background: var(--accent-light); border-radius: 2px; }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.2rem 6vw;
+    background: rgba(250,248,245,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--divider);
+    transition: box-shadow 0.3s;
+  }
+  nav.scrolled { box-shadow: var(--shadow); }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem; font-weight: 600; letter-spacing: 0.02em;
+    color: var(--ink); text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.82rem; font-weight: 400; letter-spacing: 0.06em;
+    text-transform: uppercase; color: var(--slate); text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+  .hamburger span { display: block; width: 24px; height: 1.5px; background: var(--ink); transition: 0.3s; }
+
+  /* ─── HERO ─── */
+  #home {
+    min-height: 100vh; display: flex; align-items: center;
+    padding: 8rem 6vw 5rem;
+    position: relative; overflow: hidden;
+  }
+  .hero-bg-shape {
+    position: absolute; right: -8vw; top: 10%;
+    width: 55vw; max-width: 700px; height: 80vh;
+    background: linear-gradient(135deg, var(--accent-pale) 0%, var(--warm-white) 60%);
+    border-radius: 40% 60% 70% 30% / 30% 40% 60% 70%;
+    opacity: 0.7; z-index: 0;
+    animation: morphBlob 8s ease-in-out infinite;
+  }
+  @keyframes morphBlob {
+    0%, 100% { border-radius: 40% 60% 70% 30% / 30% 40% 60% 70%; }
+    33% { border-radius: 70% 30% 40% 60% / 60% 70% 30% 40%; }
+    66% { border-radius: 30% 70% 60% 40% / 50% 30% 70% 50%; }
+  }
+  .hero-content { position: relative; z-index: 1; max-width: 640px; }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--accent); font-weight: 500; margin-bottom: 1.5rem;
+    opacity: 0; animation: fadeUp 0.6s 0.2s forwards;
+  }
+  .hero-eyebrow::before { content: ''; display: block; width: 28px; height: 1px; background: var(--accent); }
+  h1.hero-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 6vw, 5.5rem);
+    font-weight: 300; line-height: 1.08; letter-spacing: -0.01em;
+    color: var(--ink); margin-bottom: 0.5rem;
+    opacity: 0; animation: fadeUp 0.7s 0.35s forwards;
+  }
+  h1.hero-name em { font-style: italic; color: var(--accent); }
+  .hero-title {
+    font-size: 1rem; font-weight: 400; color: var(--slate);
+    letter-spacing: 0.04em; margin-bottom: 1.8rem;
+    opacity: 0; animation: fadeUp 0.7s 0.5s forwards;
+  }
+  .hero-tagline {
+    font-size: 1.15rem; font-weight: 300; color: var(--charcoal);
+    line-height: 1.65; max-width: 480px; margin-bottom: 2.5rem;
+    opacity: 0; animation: fadeUp 0.7s 0.65s forwards;
+  }
+  .hero-cta {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+    opacity: 0; animation: fadeUp 0.7s 0.8s forwards;
+  }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    padding: 0.85rem 2rem; border-radius: 3px;
+    background: var(--accent); color: #fff;
+    font-size: 0.85rem; font-weight: 500; letter-spacing: 0.04em;
+    text-decoration: none; border: none; cursor: pointer;
+    transition: background 0.25s, transform 0.2s, box-shadow 0.25s;
+  }
+  .btn-primary:hover { background: #A8703A; transform: translateY(-2px); box-shadow: 0 6px 20px rgba(196,135,74,0.35); }
+  .btn-outline {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    padding: 0.85rem 2rem; border-radius: 3px;
+    background: transparent; color: var(--ink);
+    font-size: 0.85rem; font-weight: 500; letter-spacing: 0.04em;
+    text-decoration: none; border: 1.5px solid var(--divider); cursor: pointer;
+    transition: border-color 0.25s, color 0.25s, transform 0.2s;
+  }
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+  .hero-stats {
+    display: flex; gap: 3rem; margin-top: 3.5rem;
+    opacity: 0; animation: fadeUp 0.7s 1s forwards;
+  }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.2rem; font-weight: 600; color: var(--accent); line-height: 1;
+  }
+  .stat-label { font-size: 0.75rem; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; margin-top: 0.2rem; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(22px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ─── SECTIONS ─── */
+  section { padding: 6rem 6vw; }
+  .section-label {
+    display: flex; align-items: center; gap: 0.8rem;
+    font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--accent); font-weight: 500; margin-bottom: 1rem;
+  }
+  .section-label::after { content: ''; flex: 0 0 40px; height: 1px; background: var(--accent); }
+  h2.section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 300;
+    color: var(--ink); margin-bottom: 3rem; line-height: 1.2;
+  }
+  h2.section-title em { font-style: italic; color: var(--accent); }
+
+  /* ─── ABOUT ─── */
+  #about { background: var(--warm-white); }
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start;
+  }
+  .about-text p { color: var(--charcoal); margin-bottom: 1.2rem; font-size: 1.02rem; }
+  .about-highlights { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.8rem; }
+  .highlight-tag {
+    padding: 0.4rem 1rem; border-radius: 2px;
+    background: var(--accent-pale); color: var(--accent);
+    font-size: 0.78rem; font-weight: 500; letter-spacing: 0.04em;
+  }
+  .about-right { display: flex; flex-direction: column; gap: 1.5rem; }
+  .about-card {
+    background: var(--card-bg); padding: 1.5rem 1.8rem;
+    border-radius: 4px; border-left: 3px solid var(--accent);
+    box-shadow: var(--shadow);
+    transition: transform 0.25s, box-shadow 0.25s;
+  }
+  .about-card:hover { transform: translateX(4px); box-shadow: var(--shadow-hover); }
+  .about-card-icon { font-size: 1.4rem; margin-bottom: 0.5rem; }
+  .about-card h4 { font-size: 0.88rem; font-weight: 500; letter-spacing: 0.04em; color: var(--ink); margin-bottom: 0.3rem; }
+  .about-card p { font-size: 0.82rem; color: var(--slate); }
+
+  /* ─── EXPERIENCE ─── */
+  #experience { background: var(--cream); }
+  .timeline { position: relative; padding-left: 2.5rem; }
+  .timeline::before {
+    content: ''; position: absolute; left: 0; top: 8px; bottom: 0;
+    width: 1px; background: var(--divider);
+  }
+  .timeline-item {
+    position: relative; margin-bottom: 3.5rem;
+    opacity: 0; transform: translateY(20px);
+    transition: opacity 0.6s, transform 0.6s;
+  }
+  .timeline-item.visible { opacity: 1; transform: translateY(0); }
+  .timeline-dot {
+    position: absolute; left: -2.5rem; top: 6px;
+    width: 12px; height: 12px; border-radius: 50%;
+    background: var(--accent); border: 2px solid var(--cream);
+    box-shadow: 0 0 0 3px var(--accent-light);
+  }
+  .timeline-header { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.3rem; }
+  .timeline-role {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem; font-weight: 600; color: var(--ink);
+  }
+  .timeline-date {
+    font-size: 0.78rem; padding: 0.3rem 0.9rem; border-radius: 20px;
+    background: var(--accent-pale); color: var(--accent);
+    font-weight: 500; white-space: nowrap;
+  }
+  .timeline-company { font-size: 0.9rem; color: var(--slate); margin-bottom: 1rem; font-weight: 400; }
+  .resp-list { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+  .resp-list li {
+    display: flex; gap: 0.7rem; align-items: flex-start;
+    font-size: 0.9rem; color: var(--charcoal);
+  }
+  .resp-list li::before { content: '→'; color: var(--accent); flex-shrink: 0; margin-top: 0.05rem; }
+
+  /* ─── SKILLS ─── */
+  #skills { background: var(--warm-white); }
+  .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+  .skill-category {
+    background: var(--card-bg); padding: 2rem;
+    border-radius: 6px; box-shadow: var(--shadow);
+    transition: transform 0.25s, box-shadow 0.25s;
+  }
+  .skill-category:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); }
+  .skill-cat-header { display: flex; align-items: center; gap: 0.7rem; margin-bottom: 1.8rem; }
+  .skill-cat-icon { font-size: 1.4rem; }
+  .skill-cat-title { font-size: 0.85rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink); }
+  .skill-item { margin-bottom: 1.2rem; }
+  .skill-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem; }
+  .skill-name { font-size: 0.85rem; color: var(--charcoal); }
+  .skill-pct { font-size: 0.75rem; color: var(--accent); font-weight: 500; }
+  .bar-track { height: 4px; background: var(--divider); border-radius: 2px; overflow: hidden; }
+  .bar-fill {
+    height: 100%; border-radius: 2px; background: linear-gradient(90deg, var(--accent), var(--accent-light));
+    width: 0; transition: width 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* ─── PROJECTS ─── */
+  #projects { background: var(--cream); }
+  .projects-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.8rem; }
+  .project-card {
+    background: var(--card-bg); border-radius: 6px;
+    overflow: hidden; box-shadow: var(--shadow);
+    transition: transform 0.3s, box-shadow 0.3s;
+    opacity: 0; transform: translateY(24px);
+    transition: opacity 0.6s, transform 0.6s, box-shadow 0.3s;
+  }
+  .project-card.visible { opacity: 1; transform: translateY(0); }
+  .project-card:hover { box-shadow: var(--shadow-hover); }
+  .project-card:hover .project-thumb { transform: scale(1.04); }
+  .project-thumb-wrap { overflow: hidden; height: 160px; background: var(--accent-pale); position: relative; }
+  .project-thumb {
+    width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
+    font-size: 3.5rem; transition: transform 0.4s;
+  }
+  .project-body { padding: 1.5rem; }
+  .project-tag {
+    display: inline-block; padding: 0.25rem 0.7rem; border-radius: 2px;
+    background: var(--accent-pale); color: var(--accent);
+    font-size: 0.7rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase;
+    margin-bottom: 0.7rem;
+  }
+  .project-title { font-family: 'Cormorant Garamond', serif; font-size: 1.25rem; font-weight: 600; color: var(--ink); margin-bottom: 0.5rem; }
+  .project-desc { font-size: 0.83rem; color: var(--slate); line-height: 1.65; }
+
+  /* ─── EDUCATION ─── */
+  #education { background: var(--warm-white); }
+  .edu-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.8rem; }
+  .edu-card {
+    background: var(--card-bg); padding: 2rem;
+    border-radius: 6px; box-shadow: var(--shadow);
+    border-top: 3px solid var(--accent);
+    transition: transform 0.25s, box-shadow 0.25s;
+  }
+  .edu-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); }
+  .edu-degree {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.25rem; font-weight: 600; color: var(--ink); margin-bottom: 0.3rem;
+  }
+  .edu-field { font-size: 0.82rem; color: var(--accent); font-weight: 500; margin-bottom: 0.8rem; }
+  .edu-uni { font-size: 0.88rem; color: var(--slate); margin-bottom: 0.4rem; }
+  .edu-year { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.04em; }
+
+  /* ─── CONTACT ─── */
+  #contact {
+    background: var(--ink); color: var(--cream);
+    text-align: center; padding: 6rem 6vw;
+  }
+  #contact .section-label { color: var(--accent-light); justify-content: center; }
+  #contact .section-label::after { background: var(--accent-light); }
+  #contact h2.section-title { color: var(--cream); margin-bottom: 1rem; }
+  .contact-subtitle { color: var(--muted); font-size: 1rem; margin-bottom: 3rem; }
+  .contact-cards {
+    display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap; margin-bottom: 3rem;
+  }
+  .contact-card {
+    display: flex; align-items: center; gap: 1rem;
+    background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+    padding: 1.2rem 2rem; border-radius: 4px;
+    transition: background 0.25s, border-color 0.25s;
+  }
+  .contact-card:hover { background: rgba(196,135,74,0.15); border-color: var(--accent); }
+  .contact-card-icon { font-size: 1.4rem; }
+  .contact-card-label { font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+  .contact-card-value { font-size: 0.92rem; color: var(--cream); }
+  .contact-cta { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+  .btn-contact {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    padding: 0.9rem 2.2rem; border-radius: 3px;
+    background: var(--accent); color: #fff;
+    font-size: 0.9rem; font-weight: 500; letter-spacing: 0.04em;
+    text-decoration: none; border: none; cursor: pointer;
+    transition: background 0.25s, transform 0.2s;
+  }
+  .btn-contact:hover { background: #A8703A; transform: translateY(-2px); }
+  .btn-download {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    padding: 0.9rem 2.2rem; border-radius: 3px;
+    background: transparent; color: var(--cream);
+    font-size: 0.9rem; font-weight: 500; letter-spacing: 0.04em;
+    text-decoration: none; border: 1.5px solid rgba(255,255,255,0.25); cursor: pointer;
+    transition: border-color 0.25s, color 0.25s, transform 0.2s;
+  }
+  .btn-download:hover { border-color: var(--accent-light); color: var(--accent-light); transform: translateY(-2px); }
+
+  /* ─── FOOTER ─── */
+  footer {
+    text-align: center; padding: 1.5rem;
+    background: #111; color: var(--muted);
+    font-size: 0.75rem; letter-spacing: 0.04em;
+  }
+
+  /* ─── MOBILE NAV OVERLAY ─── */
+  .mobile-menu {
+    display: none; position: fixed; inset: 0; z-index: 99;
+    background: var(--cream); flex-direction: column;
+    justify-content: center; align-items: center; gap: 2.5rem;
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.2rem; font-weight: 300; color: var(--ink);
+    text-decoration: none; transition: color 0.2s;
+  }
+  .mobile-menu a:hover { color: var(--accent); }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 900px) {
+    .skills-grid, .projects-grid, .edu-grid { grid-template-columns: 1fr 1fr; }
+    .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+  }
+  @media (max-width: 640px) {
+    nav { padding: 1rem 5vw; }
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    section { padding: 4.5rem 5vw; }
+    .skills-grid, .projects-grid, .edu-grid { grid-template-columns: 1fr; }
+    .hero-stats { gap: 2rem; }
+    .contact-cards { flex-direction: column; align-items: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#home" class="nav-logo">Gayathri M.</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#home" onclick="closeMobile()">Home</a>
+  <a href="#about" onclick="closeMobile()">About</a>
+  <a href="#experience" onclick="closeMobile()">Experience</a>
+  <a href="#skills" onclick="closeMobile()">Skills</a>
+  <a href="#projects" onclick="closeMobile()">Projects</a>
+  <a href="#education" onclick="closeMobile()">Education</a>
+  <a href="#contact" onclick="closeMobile()">Contact</a>
+</div>
+
+<!-- HERO -->
+<section id="home">
+  <div class="hero-bg-shape"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">HR Professional · Kerala, India</div>
+    <h1 class="hero-name">Gayathri <em>Muraleedaran</em></h1>
+    <p class="hero-title">HR Executive &nbsp;|&nbsp; Data-Driven HR Analyst</p>
+    <p class="hero-tagline">Transforming people data into strategic decisions — bridging the gap between human insight and analytical precision.</p>
+    <div class="hero-cta">
+      <a href="#contact" class="btn-primary">✉ Contact Me</a>
+      <a href="#experience" class="btn-outline">View Experience</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">1+</div>
+        <div class="stat-label">Years Experience</div>
+      </div>
+      <div>
+        <div class="stat-num">3</div>
+        <div class="stat-label">Key Projects</div>
+      </div>
+      <div>
+        <div class="stat-num">MBA</div>
+        <div class="stat-label">Qualification</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-label">01</div>
+  <h2 class="section-title">About <em>Me</em></h2>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>I'm a result-driven HR professional specialising in <strong>Learning & Development</strong>, employee training coordination, and HR analytics. With hands-on experience at AM Motors, Malappuram, I've built a strong foundation in translating workforce data into actionable insights.</p>
+      <p>My work spans manpower cost analysis, incentive calculations, performance tracking, and TA/DA reporting — all backed by advanced Excel skills and a growing Power BI toolkit. I'm passionate about using data to make people processes more efficient and impactful.</p>
+      <p>I bring together an MBA background, entrepreneurial thinking from my PGDM, and a finance-rooted understanding from my B.Com — making me equally comfortable in boardroom strategy conversations and hands-on HR operations.</p>
+      <div class="about-highlights">
+        <span class="highlight-tag">Learning & Development</span>
+        <span class="highlight-tag">HR Reporting</span>
+        <span class="highlight-tag">Manpower Analysis</span>
+        <span class="highlight-tag">Performance Tracking</span>
+        <span class="highlight-tag">Orientation Training</span>
+        <span class="highlight-tag">TA/DA Management</span>
+      </div>
+    </div>
+    <div class="about-right">
+      <div class="about-card">
+        <div class="about-card-icon">📊</div>
+        <h4>Data-Driven Approach</h4>
+        <p>I turn raw HR data into meaningful reports — from incentive calculations to target vs. achievement analysis across branches.</p>
+      </div>
+      <div class="about-card">
+        <div class="about-card-icon">🎯</div>
+        <h4>Training Coordination</h4>
+        <p>Designed and delivered orientation programmes for new joiners, and coordinated cross-functional L&D initiatives.</p>
+      </div>
+      <div class="about-card">
+        <div class="about-card-icon">🤝</div>
+        <h4>People-First Philosophy</h4>
+        <p>Committed to building a culture of growth — where employee development and organisational goals move together.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-label">02</div>
+  <h2 class="section-title">Work <em>Experience</em></h2>
+  <div class="timeline">
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-header">
+        <div class="timeline-role">Senior HR Executive</div>
+        <span class="timeline-date">Oct 2024 – Present</span>
+      </div>
+      <div class="timeline-company">📍 AM Motors Malappuram, Kerala</div>
+      <ul class="resp-list">
+        <li>Support strategic HR decisions through advanced data-driven reporting across multiple branches.</li>
+        <li>Prepare and analyse manpower cost reports, identifying efficiency opportunities across the organisation.</li>
+        <li>Conduct orientation training for newly joined employees; coordinate L&D programmes across departments.</li>
+        <li>Perform target vs. achievement analysis to help management assess team and individual performance.</li>
+        <li>Generate performance, incentive, and employee growth reports for leadership reviews.</li>
+        <li>Handle TA/DA allowance tracking and comprehensive employee-related reporting.</li>
+      </ul>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-header">
+        <div class="timeline-role">HR Intern</div>
+        <span class="timeline-date">Jun 2023 – Jul 2023</span>
+      </div>
+      <div class="timeline-company">📍 ESAF Small Finance Bank, Kottakkal, Kerala</div>
+      <ul class="resp-list">
+        <li>Created awareness of banking products through proactive customer engagement initiatives.</li>
+        <li>Managed and resolved customer queries, building communication and problem-solving skills.</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label">03</div>
+  <h2 class="section-title">Skills & <em>Expertise</em></h2>
+  <div class="skills-grid">
+
+    <div class="skill-category">
+      <div class="skill-cat-header">
+        <span class="skill-cat-icon">👥</span>
+        <span class="skill-cat-title">HR Skills</span>
+      </div>
+      <div class="skill-item">
+        <div class="skill-row"><span class="skill-name">Orientation Training</span><span class="skill-pct">92%</span></div>
+        <div class="bar-track"><div class="bar-fill" data-width="92"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-row"><span class="skill-name">Performance Tracking</span><span class="skill-pct">88%</span></div>
+        <div class="bar-track"><div class="bar-fill" data-width="88"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-row"><span class="skill-name">L&D Coordination</span><span class="skill-pct">85%</span></div>
+        <div class="bar-track"><div class="bar-fill" data-width="85"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-row"><span class="skill-name">TA/DA Reporting</span><span class="skill-pct">90%</span></div>
+        <div class="bar-track"><div class="bar-fill" data-width="90"></div></div>
+      </div>
+    </div>
+
+    <div class="skill-category">
+      <div class="skill-cat-header">
+        <span class="skill-cat-icon">📈</span>
+        <span class="skill-cat-title">Analytics Skills</span>
+      </div>
+      <div class="skill-item">
+        <div class="skill-row"><span class="skill-name">Manpower Cost Analysis</span><span class="skill-pct">88%</span></div>
+        <div class="bar-track"><div class="bar-fill" data-width="88"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-row"><span class="skill-name">Incentive Calculation</span><span class="skill-pct">85%</span></div>
+        <div class="bar-track"><div class="bar-fill" data-width="85"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-row"><span class="skill-name">Target vs Achievement</span><span class="skill-pct">87%</span></div>
+        <div class="bar-track"><div class="bar-fill" data-width="87"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-row"><span class="skill-name">HR Reporting</span><span class="skill-pct">90%</span></div>
+        <div class="bar-track"><div class="bar-fill" data-width="90"></div></div>
+      </div>
+    </div>
+
+    <div class="skill-category">
+      <div class="skill-cat-header">
+        <span class="skill-cat-icon">🛠</span>
+        <span class="skill-cat-title">Tools & Tech</span>
+      </div>
+      <div class="skill-item">
+        <div class="skill-row"><span class="skill-name">Microsoft Excel (Advanced)</span><span class="skill-pct">95%</span></div>
+        <div class="bar-track"><div class="bar-fill" data-width="95"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-row"><span class="skill-name">Power BI (Dashboards/DAX)</span><span class="skill-pct">65%</span></div>
+        <div class="bar-track"><div class="bar-fill" data-width="65"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-row"><span class="skill-name">Communication & Presentation</span><span class="skill-pct">88%</span></div>
+        <div class="bar-track"><div class="bar-fill" data-width="88"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-row"><span class="skill-name">Attention to Detail</span><span class="skill-pct">92%</span></div>
+        <div class="bar-track"><div class="bar-fill" data-width="92"></div></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-label">04</div>
+  <h2 class="section-title">Featured <em>Projects</em></h2>
+  <div class="projects-grid">
+
+    <div class="project-card">
+      <div class="project-thumb-wrap">
+        <div class="project-thumb">📊</div>
+      </div>
+      <div class="project-body">
+        <span class="project-tag">Power BI</span>
+        <div class="project-title">HR Analytics Dashboard</div>
+        <p class="project-desc">An interactive Power BI dashboard visualising headcount, attrition rates, branch-wise manpower costs, and employee growth trends — enabling leadership to make data-backed decisions at a glance.</p>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-thumb-wrap" style="background: #EEF5EF;">
+        <div class="project-thumb">📋</div>
+      </div>
+      <div class="project-body">
+        <span class="project-tag" style="background:#EEF5EF;color:#7A8C7E;">Excel</span>
+        <div class="project-title">Employee Performance Tracker</div>
+        <p class="project-desc">A dynamic Excel workbook for tracking individual and team performance against monthly targets — with automated incentive calculations, variance alerts, and summary dashboards for review meetings.</p>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-thumb-wrap" style="background: #F0EAF7;">
+        <div class="project-thumb">💰</div>
+      </div>
+      <div class="project-body">
+        <span class="project-tag" style="background:#F0EAF7;color:#8B6BAE;">Analysis</span>
+        <div class="project-title">Manpower Cost Analysis Report</div>
+        <p class="project-desc">Comprehensive branch-level manpower cost report comparing budgeted vs. actual salary spend, identifying cost-saving opportunities, and supporting workforce planning discussions with senior management.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-label">05</div>
+  <h2 class="section-title">Education & <em>Qualifications</em></h2>
+  <div class="edu-grid">
+
+    <div class="edu-card">
+      <div class="edu-degree">MBA</div>
+      <div class="edu-field">International Finance</div>
+      <div class="edu-uni">🏛 Jain University</div>
+      <div class="edu-year">2022 – 2024</div>
+    </div>
+
+    <div class="edu-card">
+      <div class="edu-degree">PGDM</div>
+      <div class="edu-field">Business Entrepreneurship</div>
+      <div class="edu-uni">🏛 AI International College, Malappuram</div>
+      <div class="edu-year">2022 – 2024</div>
+    </div>
+
+    <div class="edu-card">
+      <div class="edu-degree">B.Com</div>
+      <div class="edu-field">Finance</div>
+      <div class="edu-uni">🏛 University of Calicut</div>
+      <div class="edu-year">2019 – 2022</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label">06</div>
+  <h2 class="section-title">Get in <em>Touch</em></h2>
+  <p class="contact-subtitle">Open to opportunities, collaborations, and conversations about HR analytics.</p>
+  <div class="contact-cards">
+    <div class="contact-card">
+      <div class="contact-card-icon">✉️</div>
+      <div>
+        <div class="contact-card-label">Email</div>
+        <div class="contact-card-value">gayathrinktkl@gmail.com</div>
+      </div>
+    </div>
+    <div class="contact-card">
+      <div class="contact-card-icon">📱</div>
+      <div>
+        <div class="contact-card-label">Phone</div>
+        <div class="contact-card-value">+91 8139823985</div>
+      </div>
+    </div>
+    <div class="contact-card">
+      <div class="contact-card-icon">📍</div>
+      <div>
+        <div class="contact-card-label">Location</div>
+        <div class="contact-card-value">Malappuram, Kerala, India</div>
+      </div>
+    </div>
+  </div>
+  <div class="contact-cta">
+    <a href="mailto:gayathrinktkl@gmail.com" class="btn-contact">✉ Contact Me</a>
+    <a href="#" class="btn-download" onclick="alert('Resume download — attach your PDF here.')">⬇ Download Resume</a>
+  </div>
+</section>
+
+<footer>
+  © 2025 Gayathri Muraleedaran N · HR Executive & Data-Driven HR Analyst · Kerala, India
+</footer>
+
+<script>
+  // Navbar scroll shadow
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 20);
+  });
+
+  // Hamburger
+  document.getElementById('hamburger').addEventListener('click', () => {
+    document.getElementById('mobileMenu').classList.toggle('open');
+  });
+  function closeMobile() {
+    document.getElementById('mobileMenu').classList.remove('open');
+  }
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        // Animate skill bars
+        e.target.querySelectorAll('.bar-fill').forEach(bar => {
+          bar.style.width = bar.dataset.width + '%';
+        });
+      }
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll('.timeline-item, .project-card').forEach(el => observer.observe(el));
+
+  // Skill bars animate when section visible
+  const skillsSection = document.getElementById('skills');
+  const skillObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.querySelectorAll('.bar-fill').forEach(bar => {
+          setTimeout(() => { bar.style.width = bar.dataset.width + '%'; }, 200);
+        });
+      }
+    });
+  }, { threshold: 0.2 });
+  skillObserver.observe(skillsSection);
+</script>
+</body>
+</html>
